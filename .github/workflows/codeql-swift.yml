@@ -17,7 +17,8 @@ jobs:
   analyze:
     name: CodeQL Swift
     runs-on: macos-15
-    timeout-minutes: 15
+    # CodeQL traces every compiler call, which makes the build several times slower.
+    timeout-minutes: 60
 
     steps:
       - uses: actions/checkout@v6
