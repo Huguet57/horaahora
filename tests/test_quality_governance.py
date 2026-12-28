@@ -50,7 +50,7 @@ def test_codeql_scans_python_and_runs_optimized_swift_monthly() -> None:
     assert "push:" not in swift_workflow
     assert 'cron: "41 4 1 * *"' in swift_workflow
     assert "workflow_dispatch:" in swift_workflow
-    assert "timeout-minutes: 15" in swift_workflow
+    assert "timeout-minutes: 60" in swift_workflow
     assert "-configuration Debug" in swift_workflow
     assert "ARCHS=arm64" in swift_workflow
     assert "ONLY_ACTIVE_ARCH=YES" in swift_workflow
