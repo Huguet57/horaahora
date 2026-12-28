@@ -9,7 +9,8 @@ let comparatorAddColumnWidth: CGFloat = 44
 /// The widths the header and the grid share, so that their columns line up.
 @MainActor
 enum ComparatorLayout {
-    static let horizontalPadding: CGFloat = 12
+    /// Nonisolated because `visualEffect` reads it from a Sendable closure.
+    nonisolated static let horizontalPadding: CGFloat = 12
     static let spacing: CGFloat = 6
     /// Narrower columns cramp a castell and its result; past it the columns scroll sideways.
     static let minColumnWidth: CGFloat = 116
